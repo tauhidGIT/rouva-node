@@ -95,7 +95,7 @@ export type RouvaProvider =
   | (string & {})
 
 /**
- * Supported models across all providers (the gateway's list as of SDK 0.5.4).
+ * Supported models across all providers (the gateway's list as of SDK 0.5.8).
  * Omit `model` entirely to let Rouva route to the cheapest capable model automatically.
  *
  * Other IDs are accepted by the type for forward compatibility. On
@@ -123,6 +123,7 @@ export type RouvaModel =
   | 'claude-haiku-5-5'
   | 'claude-haiku-4-5-20251001'
   // OpenAI — GPT-6 family
+  | 'gpt-6.3-astra'
   | 'gpt-6.2-astra'
   | 'gpt-6.2-sol'
   | 'gpt-6-astra'
@@ -130,16 +131,14 @@ export type RouvaModel =
   | 'gpt-6.1-terra'
   | 'gpt-6-sol'
   | 'gpt-6-luna'
-  // OpenAI — GPT-5 family. OpenAI ends API access to gpt-5, gpt-5-mini and
-  // gpt-5-nano on 2026-12-11 (use the GPT-6 family); calls to them fail after that.
+  // OpenAI — GPT-5 family. gpt-5, gpt-5-mini and gpt-5-nano were shut down by
+  // OpenAI on 2026-12-11 and removed in 0.5.8: the gateway answers 404 naming
+  // the replacement (gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna).
   | 'gpt-5.6-sol'
   | 'gpt-5.6-terra'
   | 'gpt-5.6-luna'
   | 'gpt-5.6'   // deprecated alias of gpt-5.6-sol
-  | 'gpt-5'
   | 'gpt-5.4-mini'
-  | 'gpt-5-mini'
-  | 'gpt-5-nano'
   // OpenAI — GPT-4.1 / 4o families: OpenAI retires these on 2027-01-14 (use
   // gpt-6-luna); the gateway no longer routes to them on its own, but a request
   // that names one still reaches it until then. (gpt-4.1-nano — OpenAI shuts it
@@ -148,17 +147,17 @@ export type RouvaModel =
   | 'gpt-4.1-mini'
   | 'gpt-4o'
   | 'gpt-4o-mini'
-  // Gemini (gemini-4-neon, gemini-4-hydrogen, gemini-4-argon and gemini-4-carbon: paid tier only)
+  // Gemini (gemini-4-neon, gemini-4-hydrogen and gemini-4-carbon: paid tier only).
+  // Removed in 0.5.8; the gateway still maps each to what Google serves it as:
+  // gemini-4-argon -> gemini-4-carbon, gemini-2.5-pro -> gemini-3.8-flash,
+  // gemini-2.5-flash -> gemini-3.5-flash-lite.
   | 'gemini-4-neon'
   | 'gemini-4-hydrogen'
   | 'gemini-4-carbon'
-  | 'gemini-4-argon'
   | 'gemini-3.8-flash'
   | 'gemini-3.7-flash'
   | 'gemini-3.6-flash'
   | 'gemini-3.5-flash-lite'
-  | 'gemini-2.5-pro'
-  | 'gemini-2.5-flash'
   // DeepSeek (deepseek-flash-think = deepseek-flash with thinking on). The old
   // ids deepseek-v4-flash, deepseek-v4-flash-think and deepseek-flash-4-1 were
   // removed in 0.3.2; the gateway still maps them to these.
@@ -187,6 +186,8 @@ export type RouvaModel =
   // Alibaba Qwen
   // (qwen-turbo, qwen3-235b-a22b, qwen3-32b and qwen3-30b-a3b were retired by
   // Alibaba on 2026-10-10 and removed in 0.3.1)
+  | 'qwen4-max'
+  | 'qwen4-35b-a3b'
   | 'qwen3.8-omni-flash'
   | 'qwen3.8-flash'
   | 'qwen3.7-flash'
@@ -195,6 +196,7 @@ export type RouvaModel =
   | 'qwen-plus'
   | 'qwen-flash'
   // MiniMax (ids are mixed case, as MiniMax's API spells them)
+  | 'MiniMax-M4'
   | 'MiniMax-M3.1-Flash'
   | 'MiniMax-M3'
   // Allow any string for forward compatibility

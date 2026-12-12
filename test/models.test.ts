@@ -22,7 +22,7 @@ describe('RouvaModel', () => {
   })
 
   // 0.5.1: models the gateway added 2026-10-25 / 2026-10-27, and the MiniMax provider.
-  it.each(['gpt-6-astra', 'gpt-6.1-terra', 'claude-haiku-5-5', 'gemini-4-argon', 'kimi-k3.1-pro', 'MiniMax-M3.1-Flash', 'MiniMax-M3'])('lists %s', (id) => {
+  it.each(['gpt-6-astra', 'gpt-6.1-terra', 'claude-haiku-5-5', 'kimi-k3.1-pro', 'MiniMax-M3.1-Flash', 'MiniMax-M3'])('lists %s', (id) => {
     expect(types).toContain(`| '${id}'`)
   })
   it('lists the minimax provider', () => {
@@ -59,5 +59,16 @@ describe('RouvaModel', () => {
   // 0.5.7: Gemini 4 Hydrogen, added by the gateway 2026-11-21.
   it('lists gemini-4-hydrogen', () => {
     expect(types).toContain(`| 'gemini-4-hydrogen'`)
+  })
+
+  // 0.5.8: models the gateway added 2026-12-06 to 2026-12-11.
+  it.each(['gpt-6.3-astra', 'qwen4-max', 'qwen4-35b-a3b', 'MiniMax-M4'])('lists %s', (id) => {
+    expect(types).toContain(`| '${id}'`)
+  })
+
+  // 0.5.8: shut down (GPT-5, 2026-12-11) or renamed by the gateway (Gemini 2.5 on
+  // 2026-12-01, Gemini 4 Argon on 2026-12-12). Still type-check via (string & {}).
+  it.each(['gpt-5', 'gpt-5-mini', 'gpt-5-nano', 'gemini-4-argon', 'gemini-2.5-pro', 'gemini-2.5-flash'])('does not list removed %s', (id) => {
+    expect(types).not.toContain(`| '${id}'`)
   })
 })
