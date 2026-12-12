@@ -36,7 +36,7 @@ const res = await rouva.chat.completions.create({
 // Force a specific provider + model
 const res = await rouva.chat.completions.create({
   provider: 'gemini',
-  model: 'gemini-2.5-pro',
+  model: 'gemini-4-carbon',
   messages,
 })
 

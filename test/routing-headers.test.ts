@@ -255,10 +255,10 @@ describe('0.5.0 — rouva.explain()', () => {
   })
 
   it('a refusal the real request would get resolves (would_send: false)', async () => {
-    const refusal = { dry_run: true, would_send: false, status: 400, error: 'bad', refusal: null, provider: 'openai', model: 'gpt-5', route_reason: 'direct' }
+    const refusal = { dry_run: true, would_send: false, status: 400, error: 'bad', refusal: null, provider: 'openai', model: 'gpt-6-luna', route_reason: 'direct' }
     fetchMock.mockResolvedValue(new Response(JSON.stringify(refusal), { status: 200 }))
     const rouva = new Rouva({ apiKey: 'rva_test_key' })
-    const e = await rouva.explain({ model: 'gpt-5', messages })
+    const e = await rouva.explain({ model: 'gpt-6-luna', messages })
     expect(e.would_send).toBe(false)
     if (!e.would_send) expect(e.status).toBe(400)
   })

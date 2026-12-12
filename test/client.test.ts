@@ -60,29 +60,29 @@ describe('Rouva SDK client', () => {
     const rouva = new Rouva({ apiKey: 'rva_test_key' })
     await rouva.chat.completions.create({
       provider: 'gemini',
-      model: 'gemini-2.5-pro',
+      model: 'gemini-4-carbon',
       messages: [{ role: 'user', content: 'Hello' }],
     })
 
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
     expect(init.body).toBe(JSON.stringify({
       provider: 'gemini',
-      model: 'gemini-2.5-pro',
+      model: 'gemini-4-carbon',
       messages: [{ role: 'user', content: 'Hello' }],
     }))
   })
 
   it('parses OpenAI-style SSE into a chat completion object', async () => {
     fetchMock.mockResolvedValue(new Response(streamFrom(
-      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-5-mini","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}\n\n' +
-      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-5-mini","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}\n\n' +
-      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-5-mini","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":1,"total_tokens":4}}\n\n' +
+      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-6-luna","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}\n\n' +
+      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-6-luna","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}\n\n' +
+      'data: {"id":"chatcmpl_123","object":"chat.completion.chunk","created":1700000000,"model":"gpt-6-luna","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":1,"total_tokens":4}}\n\n' +
       'data: [DONE]\n\n'
     ), {
       status: 200,
       headers: {
         'Content-Type': 'text/event-stream',
-        'X-Rouva-Model': 'gpt-5-mini',
+        'X-Rouva-Model': 'gpt-6-luna',
         'X-Rouva-Provider': 'openai',
         'X-Rouva-Task': 'code',
       },
@@ -97,7 +97,7 @@ describe('Rouva SDK client', () => {
       id: 'chatcmpl_123',
       object: 'chat.completion',
       created: 1700000000,
-      model: 'gpt-5-mini',
+      model: 'gpt-6-luna',
       choices: [{
         index: 0,
         message: { role: 'assistant', content: 'Hello' },
@@ -109,7 +109,7 @@ describe('Rouva SDK client', () => {
         total_tokens: 4,
       },
       _rouva: {
-        model_used: 'gpt-5-mini',
+        model_used: 'gpt-6-luna',
         provider_used: 'openai',
         task_type: 'code',
       },
