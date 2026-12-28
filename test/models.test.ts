@@ -71,4 +71,14 @@ describe('RouvaModel', () => {
   it.each(['gpt-5', 'gpt-5-mini', 'gpt-5-nano', 'gemini-4-argon', 'gemini-2.5-pro', 'gemini-2.5-flash'])('does not list removed %s', (id) => {
     expect(types).not.toContain(`| '${id}'`)
   })
+
+  // 0.5.9: models the gateway added 2026-12-17 to 2026-12-26.
+  it.each(['claude-opus-5-6', 'claude-sonnet-5-6', 'gemini-helium', 'mistral-5-flash', 'mistral-5-nano'])('lists %s', (id) => {
+    expect(types).toContain(`| '${id}'`)
+  })
+
+  // 0.5.9: Kimi retires the K2 series on 2026-12-31. Still type-checks via (string & {}).
+  it('does not list removed kimi-k2.6', () => {
+    expect(types).not.toContain(`| 'kimi-k2.6'`)
+  })
 })

@@ -95,7 +95,7 @@ export type RouvaProvider =
   | (string & {})
 
 /**
- * Supported models across all providers (the gateway's list as of SDK 0.5.8).
+ * Supported models across all providers (the gateway's list as of SDK 0.5.9).
  * Omit `model` entirely to let Rouva route to the cheapest capable model automatically.
  *
  * Other IDs are accepted by the type for forward compatibility. On
@@ -112,11 +112,16 @@ export type RouvaModel =
   | 'claude-fable-5-2'
   | 'claude-fable-5-1'
   | 'claude-fable-5'
+  // claude-opus-5-6 and the Fable models need 30-day data retention on your
+  // Anthropic account (a zero-data-retention org gets a 400), so the gateway
+  // never picks them on its own; naming one still reaches it.
+  | 'claude-opus-5-6'
   | 'claude-opus-5-5'
   | 'claude-opus-5'
   | 'claude-opus-4-8'
   | 'claude-opus-4-7'
   | 'claude-opus-4-6'
+  | 'claude-sonnet-5-6'
   | 'claude-sonnet-5-5'
   | 'claude-sonnet-5'
   | 'claude-sonnet-4-6'
@@ -154,6 +159,7 @@ export type RouvaModel =
   | 'gemini-4-neon'
   | 'gemini-4-hydrogen'
   | 'gemini-4-carbon'
+  | 'gemini-helium'
   | 'gemini-3.8-flash'
   | 'gemini-3.7-flash'
   | 'gemini-3.6-flash'
@@ -169,10 +175,14 @@ export type RouvaModel =
   | 'mistral-large-4'
   | 'mistral-large-latest'
   | 'mistral-small-latest'
-  // Moonshot (Kimi retires kimi-k2.6 by the end of December 2026; use kimi-k3.1-pro)
+  // Mistral 5 previews: the gateway serves them only when named (never routes
+  // to them) until Mistral makes them generally available.
+  | 'mistral-5-flash'
+  | 'mistral-5-nano'
+  // Moonshot. kimi-k2.6 was removed in 0.5.9 (Kimi retires the K2 series on
+  // 2026-12-31): from that date the gateway answers 404 naming kimi-k3.1-pro.
   | 'kimi-k3.1-pro'
   | 'kimi-k3'
-  | 'kimi-k2.6'
   // xAI
   | 'grok-4.7'
   | 'grok-4.6'
